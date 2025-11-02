@@ -1,0 +1,111 @@
+{
+  "dashboard": {
+    "title": "EcoVirt: Green Virtualization Orchestrator",
+    "tags": ["ecovirt", "sustainability", "virtualization"],
+    "timezone": "browser",
+    "refresh": "10s",
+    "panels": [
+      {
+        "id": 1,
+        "title": "PUE (Power Usage Effectiveness)",
+        "type": "gauge",
+        "targets": [
+          {
+            "expr": "ecovirt_pue",
+            "legendFormat": "PUE"
+          }
+        ],
+        "fieldConfig": {
+          "defaults": {
+            "min": 1.0,
+            "max": 3.0,
+            "thresholds": {
+              "mode": "absolute",
+              "steps": [
+                {"value": 0, "color": "green"},
+                {"value": 1.5, "color": "yellow"},
+                {"value": 2.0, "color": "red"}
+              ]
+            }
+          }
+        },
+        "gridPos": {"h": 8, "w": 6, "x": 0, "y": 0}
+      },
+      {
+        "id": 2,
+        "title": "VM Migration Count",
+        "type": "stat",
+        "targets": [
+          {
+            "expr": "increase(ecovirt_migrations_total[1h])",
+            "legendFormat": "Migrations"
+          }
+        ],
+        "gridPos": {"h": 4, "w": 6, "x": 6, "y": 0}
+      },
+      {
+        "id": 3,
+        "title": "CO2 Saved (kg)",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "sum(ecovirt_co2_saved_kg_total)",
+            "legendFormat": "Total CO2 Saved"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8}
+      },
+      {
+        "id": 4,
+        "title": "RL Agent Reward Trend",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "ecovirt_rl_reward",
+            "legendFormat": "Reward"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 16}
+      },
+      {
+        "id": 5,
+        "title": "Energy Consumption (kWh)",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "sum(rate(ecovirt_energy_kwh_total[5m]))",
+            "legendFormat": "Energy Consumption"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 24}
+      },
+      {
+        "id": 6,
+        "title": "Node CPU Usage",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "100 - (avg by (instance) (irate(node_cpu_seconds_total{mode=\"idle\"}[5m])) * 100)",
+            "legendFormat": "CPU {{instance}}"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 32}
+      },
+      {
+        "id": 7,
+        "title": "Migration Latency",
+        "type": "graph",
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.95, ecovirt_migration_duration_seconds_bucket)",
+            "legendFormat": "95th percentile"
+          }
+        ],
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 40}
+      }
+    ],
+    "version": 1,
+    "uid": "ecovirt-dashboard"
+  }
+}
+

@@ -1,0 +1,60 @@
+# Prometheus configuration for EcoVirt
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    cluster: 'ecovirt'
+    environment: 'production'
+
+# Alertmanager configuration
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+          # - alertmanager:9093
+
+# Load rules
+rule_files:
+  # - "first_rules.yml"
+  # - "second_rules.yml"
+
+# Scrape configurations
+scrape_configs:
+  # OpenStack node exporters
+  - job_name: 'openstack_nodes'
+    static_configs:
+      - targets:
+          - 'localhost:9100'
+          - 'worker-1:9100'
+          - 'worker-2:9100'
+          - 'worker-3:9100'
+        labels:
+          deployment: 'onprem'
+          infrastructure: 'openstack'
+
+  # AWS burst nodes
+  - job_name: 'aws_burst_nodes'
+    ec2_sd_configs:
+      - region: us-east-1
+        port: 9100
+    relabel_configs:
+      - source_labels: [__meta_ec2_tag_ManagedBy]
+        regex: EcoVirt
+        action: keep
+
+  # EcoVirt orchestrator metrics
+  - job_name: 'ecovirt_metrics'
+    static_configs:
+      - targets:
+          - 'localhost:8000'
+        labels:
+          service: 'orchestrator'
+          component: 'ecovirt'
+
+  # Prometheus self-monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets:
+          - 'localhost:9090'
+
