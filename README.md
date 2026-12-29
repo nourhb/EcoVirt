@@ -1,5 +1,13 @@
 # 🌱 EcoVirt: AI-Driven Dynamic Virtualization Orchestrator
 
+## Screenshots
+
+![Home](screenshots/home.png)
+
+![Mobile](screenshots/mobile.png)
+
+The Dash dashboard running locally. Values shown are the local defaults with no live OpenStack, AWS, Prometheus or blockchain connected.
+
 **Sustainable Hybrid Cloud Data Centers**
 
 EcoVirt is an intelligent orchestration system that uses Reinforcement Learning (RL) to optimize VM placement across hybrid cloud environments (OpenStack + AWS), reducing energy consumption and carbon footprint while maintaining performance.
